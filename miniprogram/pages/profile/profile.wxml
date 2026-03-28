@@ -1,0 +1,106 @@
+<!--pages/profile/profile.wxml-->
+<view class="container">
+  <!-- 未登录状态 -->
+  <view wx:if="{{!isLoggedIn}}" class="not-login">
+    <view class="login-tip">
+      <text class="tip-icon">👋</text>
+      <text class="tip-text">登录后查看个人中心</text>
+    </view>
+    <button class="btn btn-primary" bindtap="goToLogin">立即登录</button>
+  </view>
+
+  <!-- 已登录状态 -->
+  <block wx:else>
+    <!-- 用户信息卡片 -->
+    <view class="user-card">
+      <view class="user-header">
+        <image class="avatar-large" src="{{userInfo.avatar || '/images/default-avatar.png'}}"/>
+        <view class="user-main">
+          <text class="nickname-large">{{userInfo.nickname || '编程小将'}}</text>
+          <view class="user-tags">
+            <text class="role-tag {{userInfo.role}}">{{userInfo.role === 'teacher' ? '👨‍🏫 教师' : '👨‍🎓 学生'}}</text>
+            <text class="level-badge">Lv.{{userInfo.level || 1}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 等级进度 -->
+      <view wx:if="{{levelInfo}}" class="level-section">
+        <view class="level-info">
+          <text class="current-title">{{levelInfo.current_title}}</text>
+          <text wx:if="{{levelInfo.next_level}}" class="next-title">距离{{levelInfo.next_level.title}}还需{{levelInfo.next_level.min_score - levelInfo.current_score}}分</text>
+        </view>
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{levelInfo.progress_percent}}%"></view>
+        </view>
+        <view class="score-display">
+          <text>{{levelInfo.current_score}} / {{levelInfo.next_level ? levelInfo.next_level.min_score : 'MAX'}}</text>
+        </view>
+      </view>
+
+      <view class="stats-grid">
+        <view class="stat-box">
+          <text class="stat-num">{{userInfo.total_score || 0}}</text>
+          <text class="stat-label">总积分</text>
+        </view>
+        <view class="stat-box">
+          <text class="stat-num">{{userInfo.quiz_count || 0}}</text>
+          <text class="stat-label">答题次数</text>
+        </view>
+        <view class="stat-box">
+          <text class="stat-num">{{history.length}}</text>
+          <text class="stat-label">完成试卷</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 功能菜单 -->
+    <view class="menu-section">
+      <view class="menu-item" bindtap="editProfile">
+        <text class="menu-icon">✏️</text>
+        <text class="menu-text">编辑资料</text>
+        <text class="menu-arrow">></text>
+      </view>
+
+      <view wx:if="{{userInfo.role === 'student'}}" class="menu-item" bindtap="switchToTeacher">
+        <text class="menu-icon">👨‍🏫</text>
+        <text class="menu-text">切换到教师模式</text>
+        <text class="menu-arrow">></text>
+      </view>
+
+      <view wx:if="{{userInfo.role === 'teacher' || userInfo.role === 'admin'}}" class="menu-item"
+            bindtap="goToTeacher">
+        <text class="menu-icon">📚</text>
+        <text class="menu-text">教师管理中心</text>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+
+    <!-- 答题历史 -->
+    <view class="history-section">
+      <view class="section-header">
+        <text class="section-title">📝 答题历史</text>
+      </view>
+
+      <view wx:if="{{history.length === 0}}" class="empty">
+        <text>暂无答题记录</text>
+      </view>
+
+      <view wx:else class="history-list">
+        <view wx:for="{{history}}" wx:key="_id" class="history-item">
+          <view class="history-info">
+            <text class="exam-name">{{item.exam_title}}</text>
+            <text class="exam-date">{{item.completed_at}}</text>
+          </view>
+          <view class="history-score">
+            <text class="score-value">{{item.score}}分</text>
+            <text class="score-detail">{{item.correct_count || 0}}/{{item.answers.length}}题</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 退出登录 -->
+    <button class="logout-btn" bindtap="logout">退出登录</button>
+  </block>
+</view>

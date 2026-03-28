@@ -1,0 +1,203 @@
+/* pages/rank/rank.wxss */
+
+/* Tab栏 */
+.tab-bar {
+  display: flex;
+  background: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 30rpx;
+  font-size: 30rpx;
+  color: #666;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.tab-item.active {
+  color: #4CAF50;
+  font-weight: bold;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 4rpx;
+  background: #4CAF50;
+  border-radius: 2rpx;
+}
+
+/* 我的排名 */
+.my-rank {
+  margin-bottom: 20rpx;
+}
+
+.my-rank-item {
+  background: linear-gradient(135deg, #FFF8E1, #FFECB3);
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-top: 20rpx;
+}
+
+/* 排行榜列表 */
+.rank-list {
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.rank-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.rank-item:last-child {
+  border-bottom: none;
+}
+
+.rank-medal {
+  width: 60rpx;
+  font-size: 40rpx;
+  text-align: center;
+  margin-right: 20rpx;
+}
+
+.rank-medal.top {
+  font-size: 48rpx;
+}
+
+.rank-num {
+  width: 60rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #999;
+  text-align: center;
+  margin-right: 20rpx;
+}
+
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.nickname {
+  display: block;
+  font-size: 30rpx;
+  color: #333;
+  margin-bottom: 6rpx;
+}
+
+.level {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.score-info {
+  text-align: right;
+}
+
+.score {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #4CAF50;
+  margin-bottom: 6rpx;
+}
+
+.count {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 试卷区域 */
+.exam-section {
+  padding: 0 20rpx;
+}
+
+.exam-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.exam-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.exam-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.exam-meta {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 16rpx;
+}
+
+.exam-tag {
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  border-radius: 12rpx;
+  font-size: 22rpx;
+}
+
+.exam-tag.scratch {
+  background: #FFF3E0;
+  color: #FF9800;
+}
+
+.exam-tag.python {
+  background: #E8F5E9;
+  color: #4CAF50;
+}
+
+.exam-tag.cpp {
+  background: #E3F2FD;
+  color: #2196F3;
+}
+
+/* 空状态 */
+.empty {
+  text-align: center;
+  padding: 60rpx;
+  color: #999;
+}
+
+.loading {
+  text-align: center;
+  padding: 60rpx;
+  color: #999;
+}

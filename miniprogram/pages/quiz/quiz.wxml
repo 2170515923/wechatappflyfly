@@ -1,0 +1,118 @@
+<!--pages/quiz/quiz.wxml-->
+<view class="quiz-container">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>试卷加载中...</text>
+  </view>
+
+  <!-- 答题界面 -->
+  <block wx:else>
+    <!-- 顶部信息栏 -->
+    <view class="header">
+      <view class="progress">
+        <text class="progress-text">{{currentIndex + 1}} / {{questions.length}}</text>
+      </view>
+      <view class="timer">
+        <text class="timer-icon">⏱️</text>
+        <text class="timer-text {{timeLeft < 60 ? 'danger' : ''}}">{{formatTime(timeLeft)}}</text>
+      </view>
+    </view>
+
+    <!-- 进度条 -->
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{(currentIndex + 1) / questions.length * 100}}%"></view>
+    </view>
+
+    <!-- 题目区域 -->
+    <view class="question-area">
+      <view class="question-card" wx:if="{{questions[currentIndex]}}">
+        <!-- 题目标题 -->
+        <view class="question-title">
+          <text class="question-type">【{{questions[currentIndex].type === 'single' ? '单选' : questions[currentIndex].type === 'judge' ? '判断' : '填空'}}】</text>
+          <text>{{questions[currentIndex].title}}</text>
+        </view>
+
+        <!-- 代码片段 -->
+        <view wx:if="{{questions[currentIndex].code_snippet}}" class="code-block">
+          <pre><code>{{questions[currentIndex].code_snippet}}</code></pre>
+        </view>
+
+        <!-- Scratch图片 -->
+        <image wx:if="{{questions[currentIndex].scratch_image}}"
+               class="scratch-image"
+               src="{{questions[currentIndex].scratch_image}}"
+               mode="widthFix"/>
+
+        <!-- 选项区域 -->
+        <view class="options">
+          <!-- 选择题选项 -->
+          <view wx:if="{{questions[currentIndex].type === 'single' || questions[currentIndex].type === 'code_read' || questions[currentIndex].type === 'scratch'}}"
+                class="option-list">
+            <view wx:for="{{questions[currentIndex].options}}"
+                  wx:key="id"
+                  class="option-item {{answers[questions[currentIndex]._id] === item.id ? 'selected' : ''}}"
+                  bindtap="selectAnswer"
+                  data-question-id="{{questions[currentIndex]._id}}"
+                  data-answer="{{item.id}}">
+              <text class="option-label">{{item.id}}.</text>
+              <text class="option-text">{{item.text}}</text>
+            </view>
+          </view>
+
+          <!-- 判断题选项 -->
+          <view wx:if="{{questions[currentIndex].type === 'judge'}}" class="judge-options">
+            <view class="judge-btn {{answers[questions[currentIndex]._id] === 'true' ? 'selected' : ''}}"
+                  bindtap="selectAnswer"
+                  data-question-id="{{questions[currentIndex]._id}}"
+                  data-answer="true">
+              <text>✓ 正确</text>
+            </view>
+            <view class="judge-btn {{answers[questions[currentIndex]._id] === 'false' ? 'selected' : ''}}"
+                  bindtap="selectAnswer"
+                  data-question-id="{{questions[currentIndex]._id}}"
+                  data-answer="false">
+              <text>✗ 错误</text>
+            </view>
+          </view>
+
+          <!-- 填空题 -->
+          <view wx:if="{{questions[currentIndex].type === 'fill'}}" class="fill-blank">
+            <input class="blank-input"
+                   placeholder="请输入答案"
+                   value="{{answers[questions[currentIndex]._id] || ''}}"
+                   bindinput="selectAnswer"
+                   data-question-id="{{questions[currentIndex]._id}}"
+                   data-answer="{{answers[questions[currentIndex]._id]}}"/>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部导航 -->
+    <view class="footer">
+      <view class="nav-btns">
+        <button class="nav-btn {{currentIndex === 0 ? 'disabled' : ''}}"
+                bindtap="prevQuestion"
+                disabled="{{currentIndex === 0}}">
+          上一题
+        </button>
+
+        <view class="question-dots">
+          <view wx:for="{{questions}}"
+                wx:key="_id"
+                class="dot {{index === currentIndex ? 'active' : ''}} {{answers[item._id] ? 'answered' : ''}}"
+                bindtap="jumpToQuestion"
+                data-index="{{index}}"></view>
+        </view>
+
+        <button class="nav-btn {{currentIndex === questions.length - 1 ? 'disabled' : ''}}"
+                bindtap="nextQuestion"
+                disabled="{{currentIndex === questions.length - 1}}">
+          下一题
+        </button>
+      </view>
+
+      <button class="submit-btn" bindtap="submitQuiz">提交答案</button>
+    </view>
+  </block>
+</view>

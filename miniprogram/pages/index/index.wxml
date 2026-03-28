@@ -1,0 +1,124 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 未登录状态 -->
+  <view wx:elif="{{!isLoggedIn}}" class="login-section">
+    <view class="welcome-box">
+      <text class="welcome-title">欢迎来到编程小将</text>
+      <text class="welcome-subtitle">开启你的编程学习之旅</text>
+    </view>
+    <view class="feature-list">
+      <view class="feature-item">
+        <text class="feature-icon">📚</text>
+        <text class="feature-text">丰富的编程题库</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">🏆</text>
+        <text class="feature-text">有趣的等级成就</text>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">👥</text>
+        <text class="feature-text">好友排行榜比拼</text>
+      </view>
+    </view>
+    <button class="btn btn-primary login-btn" bindtap="goToLogin">
+      立即登录
+    </button>
+  </view>
+
+  <!-- 已登录状态 -->
+  <view wx:else>
+    <!-- 用户信息卡片 -->
+    <view class="user-card card">
+      <view class="user-info">
+        <image class="avatar" src="{{userInfo.avatar || '/images/default-avatar.png'}}" mode="aspectFill"/>
+        <view class="user-meta">
+          <text class="nickname">{{userInfo.nickname || '编程小将'}}</text>
+          <view class="level-tag">
+            <text class="level-text">Lv.{{stats.level}}</text>
+          </view>
+        </view>
+        <view class="teacher-btn" bindtap="goToTeacher">
+          <text class="teacher-icon">👨‍🏫</text>
+          <text class="teacher-text">老师端</text>
+        </view>
+      </view>
+      <view class="stats-row">
+        <view class="stat-item">
+          <text class="stat-value">{{stats.totalScore}}</text>
+          <text class="stat-label">总积分</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{stats.completedExams}}</text>
+          <text class="stat-label">已完成</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{exams.length}}</text>
+          <text class="stat-label">可答题</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 分类入口 -->
+    <view class="category-section card">
+      <text class="card-title">选择分类</text>
+      <view class="category-grid">
+        <view wx:for="{{categories}}" wx:key="id"
+              class="category-item"
+              style="background: {{item.color}}20"
+              bindtap="goToCategory"
+              data-id="{{item.id}}">
+          <text class="category-icon">{{item.icon}}</text>
+          <text class="category-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 推荐试卷 -->
+    <view class="exam-section">
+      <view class="section-header">
+        <text class="card-title">推荐试卷</text>
+        <text class="more-link" bindtap="goToExams">更多 ></text>
+      </view>
+
+      <view wx:if="{{loading}}" class="loading">
+        <text>加载中...</text>
+      </view>
+
+      <view wx:elif="{{exams.length === 0}}" class="empty">
+        <text class="empty-icon">📭</text>
+        <text>暂无可答题的试卷</text>
+      </view>
+
+      <view wx:else class="exam-list">
+        <view wx:for="{{exams}}" wx:key="_id"
+              class="exam-card"
+              bindtap="startQuiz"
+              data-id="{{item._id}}">
+          <view class="exam-header">
+            <text class="exam-title">{{item.title}}</text>
+            <text class="tag tag-primary">{{item.category}}</text>
+          </view>
+          <text class="exam-desc">{{item.description || '暂无描述'}}</text>
+          <view class="exam-footer">
+            <view class="exam-info">
+              <text class="info-item">{{item.question_count || item.questions.length}}题</text>
+              <text class="info-item">{{item.total_points}}分</text>
+              <text class="info-item">{{item.timeMinutes || Math.floor(item.time_limit / 60)}}分钟</text>
+            </view>
+            <view wx:if="{{item.is_completed}}" class="completed-badge">
+              <text>已完成</text>
+            </view>
+            <view wx:else class="start-btn">
+              <text>开始答题</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

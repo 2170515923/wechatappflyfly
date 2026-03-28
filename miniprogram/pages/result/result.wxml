@@ -1,0 +1,86 @@
+<!--pages/result/result.wxml-->
+<view class="container">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载结果中...</text>
+  </view>
+
+  <!-- 结果展示 -->
+  <block wx:else>
+    <!-- 得分卡片 -->
+    <view class="score-card">
+      <view class="score-circle">
+        <text class="score-value">{{result.record.score}}</text>
+        <text class="score-total">/{{result.exam_title ? '100' : '?'}}</text>
+      </view>
+      <text class="score-label">本次得分</text>
+
+      <view class="result-stats">
+        <view class="stat-item">
+          <text class="stat-value">{{result.record.correct_count || 0}}/{{result.record.answers.length}}</text>
+          <text class="stat-label">答对题数</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{result.formattedTime || '0:00'}}</text>
+          <text class="stat-label">用时</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">第{{result.record.rank || '-'}}名</text>
+          <text class="stat-label">排名</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 评价 -->
+    <view class="evaluation-card card">
+      <text class="evaluation-title">💡 答题评价</text>
+      <text wx:if="{{result.record.score >= 90}}" class="evaluation-text excellent">太棒了！你的编程基础非常扎实！</text>
+      <text wx:elif="{{result.record.score >= 70}}" class="evaluation-text good">不错！继续加油，你可以做得更好！</text>
+      <text wx:elif="{{result.record.score >= 60}}" class="evaluation-text pass">及格了！还需要多练习哦！</text>
+      <text wx:else class="evaluation-text fail">别灰心，多学习一下再试一次吧！</text>
+    </view>
+
+    <!-- 答案解析 -->
+    <view class="analysis-section">
+      <view class="section-header" bindtap="toggleAnalysis">
+        <text class="section-title">📋 答案解析</text>
+        <text class="toggle-icon">{{showAnalysis ? '▲' : '▼'}}</text>
+      </view>
+
+      <view wx:if="{{showAnalysis}}" class="analysis-list">
+        <view wx:for="{{result.record.answers}}" wx:key="question_id" class="analysis-item">
+          <view class="question-header">
+            <text class="question-num">第{{index + 1}}题</text>
+            <text class="result-tag {{item.is_correct ? 'correct' : 'wrong'}}">{{item.is_correct ? '✓ 正确' : '✗ 错误'}}</text>
+          </view>
+
+          <view class="answer-row">
+            <text class="answer-label">你的答案：</text>
+            <text class="answer-value {{item.is_correct ? 'correct-text' : 'wrong-text'}}">{{item.user_answer || '未作答'}}</text>
+          </view>
+
+          <view class="answer-row" wx:if="{{!item.is_correct}}">
+            <text class="answer-label">正确答案：</text>
+            <text class="answer-value correct-text">{{item.correct_answer}}</text>
+          </view>
+
+          <view class="explanation" wx:if="{{item.explanation}}">
+            <text class="explanation-title">解析：</text>
+            <text class="explanation-content">{{item.explanation}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-btns">
+      <button class="btn btn-secondary" bindtap="goHome">返回首页</button>
+      <button class="btn btn-primary" bindtap="goToRank">查看排行</button>
+    </view>
+
+    <!-- 分享按钮 -->
+    <button class="share-btn" open-type="share">
+      <text>📤 分享成绩</text>
+    </button>
+  </block>
+</view>

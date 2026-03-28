@@ -1,0 +1,53 @@
+<!--pages/login/login.wxml-->
+<view class="container">
+  <view class="login-box">
+    <view class="logo-section">
+      <image class="logo" src="/images/logo.png" mode="aspectFit"/>
+      <text class="app-name">编程小将</text>
+      <text class="app-slogan">快乐学编程，从小开始</text>
+    </view>
+
+    <view class="form-section">
+      <view class="input-group">
+        <text class="label">昵称（选填）</text>
+        <input class="input" placeholder="请输入昵称" bindinput="onNicknameChange"/>
+      </view>
+
+      <view class="input-group">
+        <text class="label">年级（选填）</text>
+        <input class="input" placeholder="例如：五年级" bindinput="onGradeChange"/>
+      </view>
+
+      <view class="input-group">
+        <text class="label">学校（选填）</text>
+        <input class="input" placeholder="请输入学校名称" bindinput="onSchoolChange"/>
+      </view>
+    </view>
+
+    <view class="button-section">
+      <button
+        class="btn btn-primary login-btn"
+        bindtap="handleSimpleLogin"
+        loading="{{loading}}"
+        disabled="{{loading}}"
+      >
+        微信一键登录
+      </button>
+
+      <button
+        class="btn btn-secondary"
+        bindtap="handleLogin"
+        disabled="{{loading}}"
+      >
+        获取头像昵称登录
+      </button>
+    </view>
+
+    <view class="agreement">
+      <text class="agreement-text">登录即表示同意</text>
+      <text class="agreement-link">《用户协议》</text>
+      <text class="agreement-text">和</text>
+      <text class="agreement-link">《隐私政策》</text>
+    </view>
+  </view>
+</view>

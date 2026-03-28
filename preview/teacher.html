@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=375, initial-scale=1.0">
+    <title>编程小将 - 教师中心</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .phone {
+            width: 375px;
+            height: 812px;
+            background: #fff;
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            position: relative;
+        }
+        .status-bar {
+            height: 44px;
+            background: #4CAF50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 17px;
+            font-weight: 600;
+            padding-top: 10px;
+        }
+        .content {
+            height: calc(100% - 44px);
+            overflow-y: auto;
+            background: #f5f5f5;
+        }
+
+        /* 导航点 */
+        .nav-dots {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            background: rgba(0,0,0,0.7);
+            padding: 10px 20px;
+            border-radius: 20px;
+            z-index: 1000;
+        }
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #fff;
+            opacity: 0.5;
+            cursor: pointer;
+        }
+        .nav-dot.active {
+            opacity: 1;
+            background: #4CAF50;
+        }
+
+        /* 页面1: 教师中心首页 */
+        .teacher-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: #fff;
+        }
+        .header-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        .back-link {
+            color: #4CAF50;
+            font-size: 14px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 15px;
+        }
+        .stat-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            border-left: 4px solid;
+        }
+        .stat-card.blue { border-left-color: #2196F3; }
+        .stat-card.green { border-left-color: #4CAF50; }
+        .stat-card.orange { border-left-color: #FF9800; }
+        .stat-card.purple { border-left-color: #9C27B0; }
+        .stat-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+            display: block;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .menu-section {
+            padding: 15px;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .menu-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+        .menu-card:active {
+            transform: scale(0.98);
+        }
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .card-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .card-desc {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .tips-section {
+            background: #E3F2FD;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 15px;
+        }
+        .tips-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #1976D2;
+            margin-bottom: 10px;
+        }
+        .tip-item {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        /* 页面2: 题库管理 */
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background: #fff;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .back-btn {
+            font-size: 24px;
+            color: #666;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+        .header-title-sm {
+            flex: 1;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .add-btn {
+            font-size: 28px;
+            color: #4CAF50;
+            cursor: pointer;
+        }
+
+        .filter-section {
+            background: #fff;
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .search-input {
+            width: 100%;
+            height: 40px;
+            background: #f5f5f5;
+            border-radius: 20px;
+            padding: 0 20px;
+            border: none;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .filter-tags {
+            display: flex;
+            gap: 10px;
+        }
+        .filter-tag {
+            padding: 8px 16px;
+            background: #f5f5f5;
+            border-radius: 16px;
+            font-size: 13px;
+            color: #666;
+            cursor: pointer;
+        }
+        .filter-tag.active {
+            background: #4CAF50;
+            color: #fff;
+        }
+
+        .question-list {
+            padding: 15px;
+        }
+        .question-item {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .question-header {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .question-type-tag {
+            padding: 4px 10px;
+            background: #E3F2FD;
+            color: #2196F3;
+            border-radius: 8px;
+            font-size: 11px;
+        }
+        .question-category-tag {
+            padding: 4px 10px;
+            background: #E8F5E9;
+            color: #4CAF50;
+            border-radius: 8px;
+            font-size: 11px;
+        }
+        .question-title-sm {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .question-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .question-points {
+            font-size: 14px;
+            color: #FF9800;
+            font-weight: bold;
+        }
+        .action-btns {
+            display: flex;
+            gap: 15px;
+        }
+        .action-btn {
+            font-size: 13px;
+            color: #2196F3;
+        }
+        .action-btn.delete {
+            color: #F44336;
+        }
+
+        /* 页面3: 组卷 */
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            background: #fff;
+        }
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .step-num {
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            background: #e0e0e0;
+            color: #999;
+            border-radius: 50%;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .step.active .step-num {
+            background: #4CAF50;
+            color: #fff;
+        }
+        .step-text {
+            font-size: 12px;
+            color: #999;
+        }
+        .step.active .step-text {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .step-line {
+            width: 60px;
+            height: 2px;
+            background: #e0e0e0;
+            margin: 0 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-card {
+            background: #fff;
+            margin: 15px;
+            border-radius: 16px;
+            padding: 20px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .form-input, .form-textarea {
+            width: 100%;
+            background: #f5f5f5;
+            border-radius: 8px;
+            padding: 12px;
+            border: none;
+            font-size: 14px;
+        }
+        .form-textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        .picker {
+            padding: 12px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .slider {
+            flex: 1;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            position: relative;
+        }
+        .slider-fill {
+            height: 100%;
+            background: #4CAF50;
+            border-radius: 3px;
+            width: 30%;
+        }
+        .slider-value {
+            min-width: 40px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .step-actions {
+            display: flex;
+            gap: 15px;
+            padding: 20px;
+        }
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border-radius: 25px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: #fff;
+        }
+
+        .selected-info {
+            background: #E8F5E9;
+            padding: 15px;
+            text-align: center;
+            color: #4CAF50;
+            font-size: 14px;
+        }
+
+        .select-item {
+            display: flex;
+            align-items: flex-start;
+            background: #fff;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        .select-item.selected {
+            border-color: #4CAF50;
+            background: #E8F5E9;
+        }
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #ddd;
+            border-radius: 50%;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+        .select-item.selected .checkbox {
+            background: #4CAF50;
+            border-color: #4CAF50;
+            color: #fff;
+        }
+        .select-info {
+            flex: 1;
+        }
+        .select-tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .select-tag {
+            padding: 2px 8px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            font-size: 11px;
+            color: #666;
+        }
+        .select-tag.points {
+            background: #FFF3E0;
+            color: #FF9800;
+        }
+        .select-title {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 2000;
+        }
+        .modal-content {
+            background: #fff;
+            width: 100%;
+            max-height: 80vh;
+            border-radius: 20px 20px 0 0;
+            overflow: hidden;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .modal-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .modal-close {
+            font-size: 24px;
+            color: #999;
+            cursor: pointer;
+        }
+        .modal-body {
+            padding: 20px;
+            max-height: 50vh;
+            overflow-y: auto;
+        }
+        .option-input-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .option-input-group input[type="radio"] {
+            margin-right: 10px;
+        }
+        .option-input {
+            flex: 1;
+            height: 40px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            padding: 0 12px;
+            border: none;
+            font-size: 14px;
+        }
+        .modal-footer {
+            display: flex;
+            gap: 15px;
+            padding: 20px;
+            border-top: 1px solid #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone">
+        <div class="nav-dots">
+            <div class="nav-dot active" onclick="showPage(0)"></div>
+            <div class="nav-dot" onclick="showPage(1)"></div>
+            <div class="nav-dot" onclick="showPage(2)"></div>
+        </div>
+
+        <!-- 页面1: 教师中心首页 -->
+        <div class="page" id="page-0">
+            <div class="status-bar">教师中心</div>
+            <div class="content">
+                <div class="teacher-header">
+                    <span class="header-title">👨‍🏫 教师中心</span>
+                    <span class="back-link">返回学生端</span>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card blue">
+                        <span class="stat-icon">📝</span>
+                        <span class="stat-value">42</span>
+                        <span class="stat-label">我的题目</span>
+                    </div>
+                    <div class="stat-card green">
+                        <span class="stat-icon">📚</span>
+                        <span class="stat-value">8</span>
+                        <span class="stat-label">我的试卷</span>
+                    </div>
+                    <div class="stat-card orange">
+                        <span class="stat-icon">👨‍🎓</span>
+                        <span class="stat-value">156</span>
+                        <span class="stat-label">答题次数</span>
+                    </div>
+                    <div class="stat-card purple">
+                        <span class="stat-icon">📊</span>
+                        <span class="stat-value">78.5</span>
+                        <span class="stat-label">平均分</span>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <h3 class="section-title">快捷入口</h3>
+                    <div class="menu-grid">
+                        <div class="menu-card" onclick="showPage(1)">
+                            <span class="card-icon">📝</span>
+                            <span class="card-title">题库管理</span>
+                            <span class="card-desc">添加、编辑、删除题目</span>
+                        </div>
+                        <div class="menu-card" onclick="showPage(2)">
+                            <span class="card-icon">📋</span>
+                            <span class="card-title">组卷</span>
+                            <span class="card-desc">创建新试卷</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tips-section">
+                    <div class="tips-title">💡 使用提示</div>
+                    <div class="tip-item">1. 先在"题库管理"中添加题目</div>
+                    <div class="tip-item">2. 然后在"组卷"中创建试卷</div>
+                    <div class="tip-item">3. 发布后学生即可答题</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页面2: 题库管理 -->
+        <div class="page" id="page-1" style="display: none;">
+            <div class="status-bar">题库管理</div>
+            <div class="content">
+                <div class="header">
+                    <span class="back-btn" onclick="showPage(0)">←</span>
+                    <span class="header-title-sm">题库管理</span>
+                    <span class="add-btn" onclick="showModal()">+</span>
+                </div>
+
+                <div class="filter-section">
+                    <input type="text" class="search-input" placeholder="搜索题目...">
+                    <div class="filter-tags">
+                        <span class="filter-tag active">全部</span>
+                        <span class="filter-tag">Scratch</span>
+                        <span class="filter-tag">Python</span>
+                        <span class="filter-tag">C++</span>
+                    </div>
+                </div>
+
+                <div class="question-list">
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-type-tag">单选</span>
+                            <span class="question-category-tag">python</span>
+                        </div>
+                        <div class="question-title-sm">Python中print()函数的作用是什么？</div>
+                        <div class="question-footer">
+                            <span class="question-points">10分</span>
+                            <div class="action-btns">
+                                <span class="action-btn">编辑</span>
+                                <span class="action-btn delete">删除</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-type-tag">代码阅读</span>
+                            <span class="question-category-tag">python</span>
+                        </div>
+                        <div class="question-title-sm">以下代码的输出结果是？for i in range(3): print(i * 2)</div>
+                        <div class="question-footer">
+                            <span class="question-points">15分</span>
+                            <div class="action-btns">
+                                <span class="action-btn">编辑</span>
+                                <span class="action-btn delete">删除</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-type-tag">单选</span>
+                            <span class="question-category-tag">scratch</span>
+                        </div>
+                        <div class="question-title-sm">Scratch中，点击绿旗会触发哪个积木？</div>
+                        <div class="question-footer">
+                            <span class="question-points">10分</span>
+                            <div class="action-btns">
+                                <span class="action-btn">编辑</span>
+                                <span class="action-btn delete">删除</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-type-tag">填空</span>
+                            <span class="question-category-tag">cpp</span>
+                        </div>
+                        <div class="question-title-sm">C++中使用什么符号表示单行注释？</div>
+                        <div class="question-footer">
+                            <span class="question-points">10分</span>
+                            <div class="action-btns">
+                                <span class="action-btn">编辑</span>
+                                <span class="action-btn delete">删除</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页面3: 组卷 -->
+        <div class="page" id="page-2" style="display: none;">
+            <div class="status-bar">创建试卷</div>
+            <div class="content">
+                <div class="header">
+                    <span class="back-btn" onclick="showPage(0)">←</span>
+                    <span class="header-title-sm">创建试卷</span>
+                    <span style="width: 24px;"></span>
+                </div>
+
+                <div class="step-indicator">
+                    <div class="step active">
+                        <span class="step-num">1</span>
+                        <span class="step-text">基本信息</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <span class="step-num">2</span>
+                        <span class="step-text">选择题目</span>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <div class="form-group">
+                        <label class="form-label">试卷标题 *</label>
+                        <input type="text" class="form-input" placeholder="请输入试卷标题" value="Python入门测试">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">试卷描述</label>
+                        <textarea class="form-textarea" placeholder="请输入试卷描述">测试Python基础语法掌握情况，包含变量、循环、列表等知识点</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">分类</label>
+                        <div class="picker">python</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">难度</label>
+                        <div class="picker">easy</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">考试时长（分钟）</label>
+                        <div class="slider-container">
+                            <div class="slider">
+                                <div class="slider-fill" style="width: 25%;"></div>
+                            </div>
+                            <span class="slider-value">30</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">总分</label>
+                        <div class="slider-container">
+                            <div class="slider">
+                                <div class="slider-fill" style="width: 50%;"></div>
+                            </div>
+                            <span class="slider-value">100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-actions">
+                    <button class="btn btn-secondary">上一步</button>
+                    <button class="btn btn-primary" onclick="showStep2()">下一步</button>
+                </div>
+
+                <!-- 第2步: 选择题目 (默认隐藏) -->
+                <div id="step2" style="display: none;">
+                    <div class="selected-info">已选择 3 道题目</div>
+
+                    <div style="padding: 15px;">
+                        <div class="select-item selected">
+                            <div class="checkbox">✓</div>
+                            <div class="select-info">
+                                <div class="select-tags">
+                                    <span class="select-tag">单选</span>
+                                    <span class="select-tag">python</span>
+                                    <span class="select-tag points">10分</span>
+                                </div>
+                                <div class="select-title">Python中print()函数的作用是什么？</div>
+                            </div>
+                        </div>
+
+                        <div class="select-item selected">
+                            <div class="checkbox">✓</div>
+                            <div class="select-info">
+                                <div class="select-tags">
+                                    <span class="select-tag">代码阅读</span>
+                                    <span class="select-tag">python</span>
+                                    <span class="select-tag points">15分</span>
+                                </div>
+                                <div class="select-title">以下代码的输出结果是？</div>
+                            </div>
+                        </div>
+
+                        <div class="select-item">
+                            <div class="checkbox"></div>
+                            <div class="select-info">
+                                <div class="select-tags">
+                                    <span class="select-tag">单选</span>
+                                    <span class="select-tag">scratch</span>
+                                    <span class="select-tag points">10分</span>
+                                </div>
+                                <div class="select-title">Scratch中，点击绿旗会触发哪个积木？</div>
+                            </div>
+                        </div>
+
+                        <div class="select-item">
+                            <div class="checkbox"></div>
+                            <div class="select-info">
+                                <div class="select-tags">
+                                    <span class="select-tag">填空</span>
+                                    <span class="select-tag">cpp</span>
+                                    <span class="select-tag points">10分</span>
+                                </div>
+                                <div class="select-title">C++中使用什么符号表示单行注释？</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-actions">
+                        <button class="btn btn-secondary" onclick="hideStep2()">上一步</button>
+                        <button class="btn btn-primary">创建试卷</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 添加题目弹窗 -->
+        <div class="modal" id="addModal" style="display: none;" onclick="hideModal(event)">
+            <div class="modal-content" onclick="event.stopPropagation()">
+                <div class="modal-header">
+                    <span class="modal-title">添加题目</span>
+                    <span class="modal-close" onclick="hideModal()">×</span>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label">题目类型</label>
+                        <div class="picker">single</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">分类</label>
+                        <div class="picker">python</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">难度 (1-5)</label>
+                        <div class="slider-container">
+                            <div class="slider">
+                                <div class="slider-fill" style="width: 20%;"></div>
+                            </div>
+                            <span class="slider-value">1</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">题目内容</label>
+                        <textarea class="form-textarea" placeholder="请输入题目"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">选项</label>
+                        <div class="option-input-group">
+                            <input type="radio" name="correct" checked>
+                            <input type="text" class="option-input" placeholder="选项A">
+                        </div>
+                        <div class="option-input-group">
+                            <input type="radio" name="correct">
+                            <input type="text" class="option-input" placeholder="选项B">
+                        </div>
+                        <div class="option-input-group">
+                            <input type="radio" name="correct">
+                            <input type="text" class="option-input" placeholder="选项C">
+                        </div>
+                        <div class="option-input-group">
+                            <input type="radio" name="correct">
+                            <input type="text" class="option-input" placeholder="选项D">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">解析</label>
+                        <textarea class="form-textarea" placeholder="请输入答案解析"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="hideModal()">取消</button>
+                    <button class="btn btn-primary">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 0;
+        const pages = document.querySelectorAll('.page');
+        const dots = document.querySelectorAll('.nav-dot');
+
+        function showPage(index) {
+            pages.forEach((page, i) => {
+                page.style.display = i === index ? 'block' : 'none';
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+            currentPage = index;
+        }
+
+        function showModal() {
+            document.getElementById('addModal').style.display = 'flex';
+        }
+
+        function hideModal(event) {
+            if (!event || event.target.classList.contains('modal') || event.target.classList.contains('modal-close')) {
+                document.getElementById('addModal').style.display = 'none';
+            }
+        }
+
+        function showStep2() {
+            document.querySelector('.step-indicator .step:nth-child(3)').classList.add('active');
+            document.getElementById('step2').style.display = 'block';
+            document.querySelector('.form-card').style.display = 'none';
+            document.querySelector('.step-actions').style.display = 'none';
+        }
+
+        function hideStep2() {
+            document.querySelector('.step-indicator .step:nth-child(3)').classList.remove('active');
+            document.getElementById('step2').style.display = 'none';
+            document.querySelector('.form-card').style.display = 'block';
+            document.querySelector('.step-actions').style.display = 'flex';
+        }
+
+        // 选择题目的点击效果
+        document.querySelectorAll('.select-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.classList.toggle('selected');
+                const checkbox = this.querySelector('.checkbox');
+                checkbox.textContent = this.classList.contains('selected') ? '✓' : '';
+            });
+        });
+
+        // 筛选标签切换
+        document.querySelectorAll('.filter-tag').forEach(tag => {
+            tag.addEventListener('click', function() {
+                document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

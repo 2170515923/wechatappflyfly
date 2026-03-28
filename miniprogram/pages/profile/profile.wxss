@@ -1,0 +1,267 @@
+/* pages/profile/profile.wxss */
+
+/* 未登录状态 */
+.not-login {
+  padding: 100rpx 60rpx;
+  text-align: center;
+}
+
+.login-tip {
+  margin-bottom: 60rpx;
+}
+
+.tip-icon {
+  font-size: 80rpx;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.tip-text {
+  font-size: 32rpx;
+  color: #666;
+}
+
+/* 用户信息卡片 */
+.user-card {
+  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+  border-radius: 30rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  color: #fff;
+}
+
+.user-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.avatar-large {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.5);
+  margin-right: 30rpx;
+}
+
+.user-main {
+  flex: 1;
+}
+
+.nickname-large {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-bottom: 12rpx;
+}
+
+.user-tags {
+  display: flex;
+  gap: 16rpx;
+}
+
+.role-tag {
+  padding: 6rpx 16rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+.level-badge {
+  padding: 6rpx 16rpx;
+  background: #FFD700;
+  color: #333;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+/* 等级进度 */
+.level-section {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.level-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.current-title {
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.next-title {
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+.progress-bar {
+  height: 16rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 8rpx;
+  overflow: hidden;
+  margin-bottom: 10rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #FFD700;
+  border-radius: 8rpx;
+  transition: width 0.3s;
+}
+
+.score-display {
+  text-align: right;
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+/* 统计数据 */
+.stats-grid {
+  display: flex;
+  justify-content: space-around;
+}
+
+.stat-box {
+  text-align: center;
+}
+
+.stat-num {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+/* 菜单 */
+.menu-section {
+  background: #fff;
+  border-radius: 20rpx;
+  margin-bottom: 30rpx;
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item:active {
+  background: #f9f9f9;
+}
+
+.menu-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333;
+}
+
+.menu-arrow {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 历史记录 */
+.history-section {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.section-header {
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.history-list {
+  padding: 0 20rpx;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.exam-name {
+  display: block;
+  font-size: 30rpx;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.exam-date {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.history-score {
+  text-align: right;
+}
+
+.score-value {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #4CAF50;
+  margin-bottom: 6rpx;
+}
+
+.score-detail {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 退出登录 */
+.logout-btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  background: #ffebee;
+  color: #F44336;
+  font-size: 32rpx;
+  border-radius: 44rpx;
+}
+
+.logout-btn::after {
+  border: none;
+}
+
+/* 空状态 */
+.empty {
+  text-align: center;
+  padding: 60rpx;
+  color: #999;
+}

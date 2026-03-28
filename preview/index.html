@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=375, initial-scale=1.0">
+    <title>编程小将 - 首页</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .phone {
+            width: 375px;
+            height: 812px;
+            background: #fff;
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            position: relative;
+        }
+        .status-bar {
+            height: 44px;
+            background: #4CAF50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 17px;
+            font-weight: 600;
+            padding-top: 10px;
+        }
+        .content {
+            height: calc(100% - 44px - 83px);
+            overflow-y: auto;
+            background: #f5f5f5;
+        }
+        .tab-bar {
+            height: 83px;
+            background: #fff;
+            border-top: 1px solid #e5e5e5;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding-bottom: 20px;
+        }
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #999;
+            font-size: 10px;
+        }
+        .tab-item.active {
+            color: #4CAF50;
+        }
+        .tab-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        /* 首页样式 */
+        .user-card {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            margin: 15px;
+            border-radius: 16px;
+            padding: 20px;
+            color: #fff;
+        }
+        .user-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid rgba(255,255,255,0.5);
+            margin-right: 15px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+        .user-meta h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        .level-badge {
+            background: #FFD700;
+            color: #333;
+            padding: 3px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .stats-row {
+            display: flex;
+            justify-content: space-around;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            display: block;
+        }
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .category-section {
+            background: #fff;
+            margin: 15px;
+            border-radius: 16px;
+            padding: 20px;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .category-grid {
+            display: flex;
+            justify-content: space-between;
+        }
+        .category-item {
+            width: 100px;
+            height: 100px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .category-icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+        .category-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .exam-section {
+            margin: 15px;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .more-link {
+            color: #4CAF50;
+            font-size: 14px;
+        }
+        .exam-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .exam-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .exam-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            flex: 1;
+        }
+        .exam-tag {
+            background: #E8F5E9;
+            color: #4CAF50;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+        .exam-desc {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .exam-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .exam-info {
+            font-size: 12px;
+            color: #999;
+        }
+        .start-btn {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* 答题页样式 */
+        .quiz-header {
+            background: #fff;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .progress-text {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .timer {
+            display: flex;
+            align-items: center;
+            color: #4CAF50;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .timer-icon {
+            margin-right: 5px;
+        }
+        .progress-bar {
+            height: 4px;
+            background: #e0e0e0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            width: 40%;
+        }
+
+        .question-card {
+            background: #fff;
+            margin: 15px;
+            border-radius: 16px;
+            padding: 20px;
+            min-height: 400px;
+        }
+        .question-type {
+            color: #4CAF50;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        .question-title {
+            font-size: 17px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .code-block {
+            background: #2d2d2d;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+        .code-block pre {
+            color: #f8f8f2;
+            font-family: 'Consolas', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0;
+        }
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .option-item:hover, .option-item.selected {
+            background: #E8F5E9;
+            border-color: #4CAF50;
+        }
+        .option-label {
+            font-weight: bold;
+            color: #4CAF50;
+            margin-right: 10px;
+            width: 25px;
+        }
+        .option-text {
+            flex: 1;
+            color: #333;
+        }
+
+        .quiz-footer {
+            position: absolute;
+            bottom: 83px;
+            left: 0;
+            right: 0;
+            background: #fff;
+            padding: 15px;
+            border-top: 1px solid #f0f0f0;
+        }
+        .nav-btns {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .nav-btn {
+            padding: 10px 25px;
+            background: #f5f5f5;
+            border: none;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .question-dots {
+            display: flex;
+            gap: 8px;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #e0e0e0;
+        }
+        .dot.active {
+            background: #4CAF50;
+        }
+        .dot.answered {
+            background: #8BC34A;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* 结果页样式 */
+        .score-card {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            margin: 15px;
+            border-radius: 24px;
+            padding: 40px 20px;
+            text-align: center;
+            color: #fff;
+        }
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            border: 5px solid rgba(255,255,255,0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .score-value {
+            font-size: 64px;
+            font-weight: bold;
+        }
+        .score-total {
+            font-size: 24px;
+            opacity: 0.8;
+        }
+        .score-label {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        .result-stats {
+            display: flex;
+            justify-content: space-around;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        .result-stats .stat-value {
+            font-size: 24px;
+        }
+        .result-stats .stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .evaluation-card {
+            background: #fff;
+            margin: 15px;
+            border-radius: 16px;
+            padding: 20px;
+        }
+        .evaluation-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .evaluation-text {
+            font-size: 15px;
+            color: #4CAF50;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 15px;
+            margin: 15px;
+        }
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border-radius: 25px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        /* 导航点 */
+        .nav-dots {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            background: rgba(0,0,0,0.7);
+            padding: 10px 20px;
+            border-radius: 20px;
+        }
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #fff;
+            opacity: 0.5;
+            cursor: pointer;
+        }
+        .nav-dot.active {
+            opacity: 1;
+            background: #4CAF50;
+        }
+
+        .page-indicator {
+            position: absolute;
+            top: 50px;
+            right: 20px;
+            background: rgba(76,175,80,0.9);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone">
+        <!-- 页面切换指示器 -->
+        <div class="nav-dots">
+            <div class="nav-dot active" onclick="showPage(0)"></div>
+            <div class="nav-dot" onclick="showPage(1)"></div>
+            <div class="nav-dot" onclick="showPage(2)"></div>
+        </div>
+
+        <!-- 页面1: 首页 -->
+        <div class="page" id="page-0">
+            <div class="status-bar">编程小将</div>
+            <div class="content">
+                <div class="user-card">
+                    <div class="user-header">
+                        <div class="avatar">👨‍🎓</div>
+                        <div class="user-meta">
+                            <h3>小明同学</h3>
+                            <span class="level-badge">Lv.3 算法新手</span>
+                        </div>
+                    </div>
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <span class="stat-value">350</span>
+                            <span class="stat-label">总积分</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">12</span>
+                            <span class="stat-label">已完成</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">8</span>
+                            <span class="stat-label">可答题</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-section">
+                    <h3 class="section-title">选择分类</h3>
+                    <div class="category-grid">
+                        <div class="category-item" style="background: #FFF3E0;">
+                            <span class="category-icon">🐱</span>
+                            <span class="category-name" style="color: #FF9800;">Scratch</span>
+                        </div>
+                        <div class="category-item" style="background: #E8F5E9;">
+                            <span class="category-icon">🐍</span>
+                            <span class="category-name" style="color: #4CAF50;">Python</span>
+                        </div>
+                        <div class="category-item" style="background: #E3F2FD;">
+                            <span class="category-icon">⚡</span>
+                            <span class="category-name" style="color: #2196F3;">C++</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exam-section">
+                    <div class="section-header">
+                        <h3 class="section-title">推荐试卷</h3>
+                        <span class="more-link">更多 ></span>
+                    </div>
+
+                    <div class="exam-card">
+                        <div class="exam-header">
+                            <span class="exam-title">Python入门测试</span>
+                            <span class="exam-tag">python</span>
+                        </div>
+                        <p class="exam-desc">测试Python基础语法掌握情况，包含变量、循环、列表等知识点</p>
+                        <div class="exam-footer">
+                            <span class="exam-info">4题 · 45分 · 10分钟</span>
+                            <button class="start-btn">开始答题</button>
+                        </div>
+                    </div>
+
+                    <div class="exam-card">
+                        <div class="exam-header">
+                            <span class="exam-title">Scratch基础测验</span>
+                            <span class="exam-tag">scratch</span>
+                        </div>
+                        <p class="exam-desc">Scratch图形化编程基础概念测试</p>
+                        <div class="exam-footer">
+                            <span class="exam-info">3题 · 35分 · 8分钟</span>
+                            <button class="start-btn">开始答题</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-bar">
+                <div class="tab-item active">
+                    <span class="tab-icon">🏠</span>
+                    <span>首页</span>
+                </div>
+                <div class="tab-item">
+                    <span class="tab-icon">🏆</span>
+                    <span>排行榜</span>
+                </div>
+                <div class="tab-item">
+                    <span class="tab-icon">👤</span>
+                    <span>我的</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页面2: 答题页 -->
+        <div class="page" id="page-1" style="display: none;">
+            <div class="status-bar">答题中</div>
+            <div class="quiz-header">
+                <span class="progress-text">2 / 5</span>
+                <span class="timer">
+                    <span class="timer-icon">⏱️</span>
+                    <span>14:32</span>
+                </span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="content" style="padding-bottom: 150px;">
+                <div class="question-card">
+                    <p class="question-title">
+                        <span class="question-type">【单选】</span>
+                        以下代码的输出结果是？
+                    </p>
+                    <div class="code-block">
+                        <pre>for i in range(3):
+    print(i * 2)</pre>
+                    </div>
+                    <div class="option-item">
+                        <span class="option-label">A.</span>
+                        <span class="option-text">0 1 2</span>
+                    </div>
+                    <div class="option-item selected">
+                        <span class="option-label">B.</span>
+                        <span class="option-text">0 2 4</span>
+                    </div>
+                    <div class="option-item">
+                        <span class="option-label">C.</span>
+                        <span class="option-text">1 2 3</span>
+                    </div>
+                    <div class="option-item">
+                        <span class="option-label">D.</span>
+                        <span class="option-text">2 4 6</span>
+                    </div>
+                </div>
+            </div>
+            <div class="quiz-footer">
+                <div class="nav-btns">
+                    <button class="nav-btn">上一题</button>
+                    <div class="question-dots">
+                        <div class="dot answered"></div>
+                        <div class="dot active"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                    <button class="nav-btn">下一题</button>
+                </div>
+                <button class="submit-btn">提交答案</button>
+            </div>
+        </div>
+
+        <!-- 页面3: 结果页 -->
+        <div class="page" id="page-2" style="display: none;">
+            <div class="status-bar">答题结果</div>
+            <div class="content">
+                <div class="score-card">
+                    <div class="score-circle">
+                        <span class="score-value">80</span>
+                        <span class="score-total">/100</span>
+                    </div>
+                    <div class="score-label">本次得分</div>
+                    <div class="result-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">4/5</span>
+                            <span class="stat-label">答对题数</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">8:45</span>
+                            <span class="stat-label">用时</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">第3名</span>
+                            <span class="stat-label">排名</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="evaluation-card">
+                    <div class="evaluation-title">💡 答题评价</div>
+                    <div class="evaluation-text">不错！继续加油，你可以做得更好！</div>
+                </div>
+
+                <div class="action-btns">
+                    <button class="btn btn-secondary">返回首页</button>
+                    <button class="btn" style="background: linear-gradient(135deg, #4CAF50, #45a049); color: #fff;">查看排行</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 0;
+        const pages = document.querySelectorAll('.page');
+        const dots = document.querySelectorAll('.nav-dot');
+
+        function showPage(index) {
+            pages.forEach((page, i) => {
+                page.style.display = i === index ? 'block' : 'none';
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+            currentPage = index;
+        }
+
+        // 选项点击效果
+        document.querySelectorAll('.option-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.parentElement.querySelectorAll('.option-item').forEach(i => {
+                    i.classList.remove('selected');
+                });
+                this.classList.add('selected');
+            });
+        });
+
+        // 分类点击效果
+        document.querySelectorAll('.category-item').forEach(item => {
+            item.addEventListener('click', () => showPage(1));
+        });
+
+        // 开始答题按钮
+        document.querySelectorAll('.start-btn').forEach(btn => {
+            btn.addEventListener('click', () => showPage(1));
+        });
+
+        // 提交答案按钮
+        document.querySelector('.submit-btn').addEventListener('click', () => showPage(2));
+
+        // 返回首页按钮
+        document.querySelector('.btn-secondary').addEventListener('click', () => showPage(0));
+    </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!--pages/teacher/questions.wxml-->
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="back-btn" bindtap="goBack">←</text>
+    <text class="header-title">题库管理</text>
+    <text class="add-btn" bindtap="showAddModal">+</text>
+  </view>
+
+  <!-- 搜索和筛选 -->
+  <view class="filter-section">
+    <input class="search-input" placeholder="搜索题目..." bindconfirm="onSearch"/>
+    <view class="filter-tags">
+      <text class="filter-tag {{category === '' ? 'active' : ''}}" bindtap="filterCategory" data-category="">全部</text>
+      <text class="filter-tag {{category === 'scratch' ? 'active' : ''}}" bindtap="filterCategory" data-category="scratch">Scratch</text>
+      <text class="filter-tag {{category === 'python' ? 'active' : ''}}" bindtap="filterCategory" data-category="python">Python</text>
+      <text class="filter-tag {{category === 'cpp' ? 'active' : ''}}" bindtap="filterCategory" data-category="cpp">C++</text>
+    </view>
+  </view>
+
+  <!-- 题目列表 -->
+  <scroll-view class="question-list" scroll-y bindscrolltolower="loadMore">
+    <view wx:for="{{questions}}" wx:key="_id" class="question-item">
+      <view class="question-header">
+        <text class="question-type">{{item.type === 'single' ? '单选' : item.type === 'judge' ? '判断' : '填空'}}</text>
+        <text class="question-category">{{item.category}}</text>
+      </view>
+      <text class="question-title">{{item.title}}</text>
+      <view class="question-footer">
+        <text class="question-points">{{item.points}}分</text>
+        <view class="action-btns">
+          <text class="action-btn edit" bindtap="editQuestion" data-id="{{item._id}}">编辑</text>
+          <text class="action-btn delete" bindtap="deleteQuestion" data-id="{{item._id}}">删除</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading">加载中...</view>
+    <view wx:if="{{!hasMore && questions.length > 0}}" class="no-more">没有更多了</view>
+  </scroll-view>
+
+  <!-- 添加题目弹窗 -->
+  <view wx:if="{{showAddModal}}" class="modal">
+    <view class="modal-mask" bindtap="closeModal"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">添加题目</text>
+        <text class="modal-close" bindtap="closeModal">×</text>
+      </view>
+
+      <scroll-view class="modal-body" scroll-y>
+        <view class="form-group">
+          <text class="form-label">题目类型</text>
+          <picker bindchange="onTypeChange" value="{{form.type}}" range="{{['single', 'judge', 'fill']}}">
+            <view class="picker">{{form.type}}</view>
+          </picker>
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">分类</text>
+          <picker bindchange="onCategoryChange" value="{{form.category}}" range="{{['scratch', 'python', 'cpp']}}">
+            <view class="picker">{{form.category}}</view>
+          </picker>
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">难度 (1-5)</text>
+          <slider min="1" max="5" value="{{form.difficulty}}" bindchange="onDifficultyChange" show-value/>
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">题目内容</text>
+          <textarea class="form-textarea" placeholder="请输入题目" bindinput="onTitleInput"/>
+        </view>
+
+        <view class="form-group" wx:if="{{form.type === 'single'}}">
+          <text class="form-label">选项</text>
+          <view wx:for="{{form.options}}" wx:key="id" class="option-input-group">
+            <radio checked="{{item.is_correct}}" bindtap="onCorrectChange" data-index="{{index}}"/>
+            <input class="option-input" placeholder="选项{{item.id}}" bindinput="onOptionInput" data-index="{{index}}"/>
+          </view>
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">解析</text>
+          <textarea class="form-textarea" placeholder="请输入答案解析" bindinput="onExplanationInput"/>
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">代码片段（选填）</text>
+          <textarea class="form-textarea code" placeholder="请输入代码" bindinput="onCodeInput"/>
+        </view>
+      </scroll-view>
+
+      <view class="modal-footer">
+        <button class="btn btn-secondary" bindtap="closeModal">取消</button>
+        <button class="btn btn-primary" bindtap="submitQuestion">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

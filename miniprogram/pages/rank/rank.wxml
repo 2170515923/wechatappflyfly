@@ -1,0 +1,86 @@
+<!--pages/rank/rank.wxml-->
+<view class="container">
+  <!-- Tab切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'total' ? 'active' : ''}}"
+          bindtap="switchTab"
+          data-tab="total">
+      <text>总排行榜</text>
+    </view>
+    <view class="tab-item {{currentTab === 'month' ? 'active' : ''}}"
+          bindtap="switchTab"
+          data-tab="month">
+      <text>月榜</text>
+    </view>
+  </view>
+
+  <!-- 我的排名 -->
+  <view wx:if="{{myRank}}" class="my-rank card">
+    <text class="section-title">我的排名</text>
+    <view class="rank-item my-rank-item">
+      <text class="rank-num">{{myRank.rank}}</text>
+      <image class="avatar" src="{{myRank.avatar || '/images/default-avatar.png'}}"/>
+      <view class="user-info">
+        <text class="nickname">{{myRank.nickname}}</text>
+        <text class="level">Lv.{{myRank.level}}</text>
+      </view>
+      <text class="score">{{myRank.score}}分</text>
+    </view>
+  </view>
+
+  <!-- 排行榜列表 -->
+  <view class="rank-list card">
+    <text class="section-title">🏆 排行榜</text>
+
+    <view wx:if="{{loading}}" class="loading">
+      <text>加载中...</text>
+    </view>
+
+    <view wx:elif="{{rankings.length === 0}}" class="empty">
+      <text>暂无数据</text>
+    </view>
+
+    <view wx:else class="list">
+      <view wx:for="{{rankings}}" wx:key="user_id" class="rank-item">
+        <view class="rank-medal {{index < 3 ? 'top' : ''}}">
+          <text wx:if="{{index === 0}}">🥇</text>
+          <text wx:elif="{{index === 1}}">🥈</text>
+          <text wx:elif="{{index === 2}}">🥉</text>
+          <text wx:else>{{index + 1}}</text>
+        </view>
+
+        <image class="avatar" src="{{item.avatar || '/images/default-avatar.png'}}"/>
+
+        <view class="user-info">
+          <text class="nickname">{{item.nickname}}</text>
+          <text class="level">Lv.{{item.level}}</text>
+        </view>
+
+        <view class="score-info">
+          <text class="score">{{item.score}}分</text>
+          <text class="count">{{item.quiz_count}}次答题</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 试卷列表 -->
+  <view class="exam-section">
+    <view class="section-header">
+      <text class="section-title">📝 可答题卷</text>
+    </view>
+
+    <view wx:if="{{exams.length === 0}}" class="empty">
+      <text>暂无可答题的试卷</text>
+    </view>
+
+    <view wx:else class="exam-grid">
+      <view wx:for="{{exams}}" wx:key="_id" class="exam-card"
+            bindtap="startQuiz" data-id="{{item._id}}">
+        <text class="exam-title">{{item.title}}</text>
+        <text class="exam-meta">{{item.question_count || item.questions.length}}题 · {{item.total_points}}分</text>
+        <view class="exam-tag {{item.category}}">{{item.category}}</view>
+      </view>
+    </view>
+  </view>
+</view>
